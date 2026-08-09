@@ -23,6 +23,7 @@ app.use(requestLogger);
 // CORS Configuration
 const ALLOWED_ORIGINS = [
   'http://localhost:5173',
+  'http://localhost:4321',
   'https://mainframe.the13thgeek.com',
   'https://the13thgeek.github.io',
   'https://www.the13thgeek.com',
@@ -41,7 +42,7 @@ app.use(cors({
 
 // API Key Authentication Middleware
 const PUBLIC_PATHS = [
-  '/',
+  //'/',
   '/twitch-live',
   '/mainframe/supersonic',
   '/health',

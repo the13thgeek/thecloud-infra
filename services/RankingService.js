@@ -41,11 +41,13 @@ class RankingService {
         LIMIT ${limit}`,
 
       checkins_last: `
-        SELECT id, twitch_display_name, twitch_avatar, exp, 
-               is_premium, sub_months, last_checkin AS 'value'
-        FROM tbl_users
-        WHERE id NOT IN (1,2)
-        ORDER BY last_checkin DESC 
+        SELECT u.id, u.twitch_display_name, u.twitch_avatar, u.exp, 
+               u.is_premium, u.sub_months, u.last_checkin AS 'value',
+               n.sysname, n.name AS active_nameplate
+        FROM tbl_users u
+        JOIN tbl_nameplates n ON u.active_nameplate_id = n.id
+        WHERE u.id NOT IN (1,2)
+        ORDER BY u.last_checkin DESC 
         LIMIT ${limit}`,
 
       checkins: `
