@@ -3,7 +3,6 @@ const path = require('path');
 const logger = require('../utils/Logger');
 const FileUtils = require('../utils/FileUtils');
 const TwitchAuthService = require('./TwitchAuthService');
-const fetch = (...args) => import('node-fetch').then(({ default: fetch }) => fetch(...args));
 
 class TwitchService {
   constructor() {
