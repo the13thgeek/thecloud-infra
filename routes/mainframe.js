@@ -114,7 +114,7 @@ router.post('/login-widget', asyncHandler(async (req, res) => {
     twitch_avatar
   );
 
-  console.log(`User data: ${JSON.stringify(user)}`);
+  //console.log(`User data: ${JSON.stringify(user)}`);
 
   await UserService.updateTimestamp(user.id, 'last_login');
 
@@ -324,8 +324,7 @@ router.post('/send-action', asyncHandler(async (req, res) => {
     if(!(Array.isArray(stat_name) && Array.isArray(value) && Array.isArray(increment)) ||
       !(stat_name.length === value.length && stat_name.length === increment.length)) {
       return ResponseHandler.validationError(res, {
-        "success": false, "message": "Validation failed",
-        "errors": { "stat_name": "stat_name, value and increment must be arrays of the same length" } 
+         stat_name: 'stat_name, value and increment must be arrays of the same length'
       });
     }
   }

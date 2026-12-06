@@ -72,7 +72,7 @@ app.use((req, res, next) => {
       referer: req.headers.referer,
       origin: req.headers.origin,
       host: req.headers.host,
-      allHeaders: JSON.stringify(req.headers),
+      //allHeaders: JSON.stringify(req.headers),
       hasApiKey: !!clientApiKey
     });
     return ResponseHandler.unauthorized(res);
