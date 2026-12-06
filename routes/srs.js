@@ -1,4 +1,5 @@
 const express = require('express');
+const { validate, schemas } = require('../middleware/validation');
 const router = express.Router();
 const { ResponseHandler, asyncHandler } = require('../utils/ResponseHandler');
 const SongRequestService = require('../services/SongRequestService');
@@ -16,7 +17,7 @@ router.post('/status', asyncHandler(async (req, res) => {
  * POST /srs/init-game
  * Initialize game song library
  */
-router.post('/init-game', asyncHandler(async (req, res) => {
+router.post('/init-game', validate(schemas.gameId), asyncHandler(async (req, res) => {
   const { game_id } = req.body;
 
   if (!game_id) {

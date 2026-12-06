@@ -1,6 +1,8 @@
 const express = require('express');
+const { validate, schemas } = require('../middleware/validation');
 const router = express.Router();
 const { ResponseHandler, asyncHandler } = require('../utils/ResponseHandler');
+const logger = require('../utils/Logger');
 const UserService = require('../services/UserService');
 const NameplateService = require('../services/NameplateService');
 const RankingService = require('../services/RankingService');
@@ -113,7 +115,7 @@ router.post('/login-widget', asyncHandler(async (req, res) => {
     twitch_avatar
   );
 
-  console.log(`User data: ${JSON.stringify(user)}`);
+  logger.debug('Login user data', user);
 
   await UserService.updateTimestamp(user.id, 'last_login');
 
@@ -319,6 +321,15 @@ router.post('/send-action', asyncHandler(async (req, res) => {
     exp, stat_name, value, increment 
   } = req.body;
 
+  if(stat_name !== undefined) {
+    if(!(Array.isArray(stat_name) && Array.isArray(value) && Array.isArray(increment)) ||
+      !(stat_name.length === value.length && stat_name.length === increment.length)) {
+      return ResponseHandler.validationError(res, {
+         stat_name: 'stat_name, value and increment must be arrays of the same length'
+      });
+    }
+  }
+
   const isPremium = UserService.isPremium(twitch_roles);
   const user = await UserService.getUserByTwitchId(
     twitch_id,
@@ -361,16 +372,8 @@ router.post('/send-action', asyncHandler(async (req, res) => {
  * POST /mainframe/ranking
  * Get leaderboard rankings
  */
-router.post('/ranking', asyncHandler(async (req, res) => {
+router.post('/ranking', validate(schemas.ranking), asyncHandler(async (req, res) => {
   const { rank_type, items_to_show = 5 } = req.body;
-
-  const validTypes = ['exp', 'spender', 'redeems', 'checkins_last', 'checkins', 'achievements'];
-  
-  if (!validTypes.includes(rank_type)) {
-    return ResponseHandler.validationError(res, {
-      rank_type: `Must be one of: ${validTypes.join(', ')}`
-    });
-  }
 
   const rankings = await RankingService.getRanking(rank_type, items_to_show);
 
