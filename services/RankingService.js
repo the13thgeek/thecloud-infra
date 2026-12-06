@@ -10,6 +10,10 @@ class RankingService {
    * Get rankings based on type
    */
   async getRanking(rankType, limit = 5) {
+    const parsed = Math.floor(Number(limit));
+    const safe = Number.isFinite(parsed) ? parsed : 5;
+    const safeLimit = Math.min(10, Math.max(1, safe));
+
     const queries = {
       exp: `
         SELECT u.id, u.twitch_display_name, u.twitch_avatar, u.exp, 
@@ -20,7 +24,7 @@ class RankingService {
         WHERE u.id NOT IN (1,2) 
           AND u.last_activity >= DATE_SUB(CURDATE(), INTERVAL 1 MONTH)
         ORDER BY u.exp DESC 
-        LIMIT ${limit}`,
+        LIMIT ${safeLimit}`,
 
       spender: `
         SELECT u.id, u.twitch_display_name, u.twitch_avatar, u.exp, 
@@ -29,7 +33,7 @@ class RankingService {
         JOIN tbl_user_stats s ON u.id = s.user_id
         WHERE s.stat_key = 'points_spend' AND u.id NOT IN (1,2)
         ORDER BY s.stat_value DESC 
-        LIMIT ${limit}`,
+        LIMIT ${safeLimit}`,
 
       redeems: `
         SELECT u.id, u.twitch_display_name, u.twitch_avatar, u.exp,
@@ -38,7 +42,7 @@ class RankingService {
         JOIN tbl_user_stats s ON u.id = s.user_id
         WHERE s.stat_key = 'redeems_count' AND u.id NOT IN (1,2)
         ORDER BY s.stat_value DESC 
-        LIMIT ${limit}`,
+        LIMIT ${safeLimit}`,
 
       checkins_last: `
         SELECT u.id, u.twitch_display_name, u.twitch_avatar, u.exp, 
@@ -48,7 +52,7 @@ class RankingService {
         JOIN tbl_nameplates n ON u.active_nameplate_id = n.id
         WHERE u.id NOT IN (1,2)
         ORDER BY u.last_checkin DESC 
-        LIMIT ${limit}`,
+        LIMIT ${safeLimit}`,
 
       checkins: `
         SELECT u.id, u.twitch_display_name, u.twitch_avatar, u.exp,
@@ -57,7 +61,7 @@ class RankingService {
         JOIN tbl_user_stats s ON u.id = s.user_id
         WHERE s.stat_key = 'checkin_count' AND u.id NOT IN (1,2)
         ORDER BY s.stat_value DESC 
-        LIMIT ${limit}`,
+        LIMIT ${safeLimit}`,
 
       achievements: `
         SELECT u.id, u.twitch_avatar, u.twitch_display_name, u.exp,
@@ -68,7 +72,7 @@ class RankingService {
         JOIN tbl_achievements a ON ua.achievement_id = a.id
         WHERE u.id NOT IN (1,2)
         ORDER BY ua.achieved_at DESC 
-        LIMIT ${limit}`
+        LIMIT ${safeLimit}`
     };
 
     const query = queries[rankType];
