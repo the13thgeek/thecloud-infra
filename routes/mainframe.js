@@ -2,6 +2,7 @@ const express = require('express');
 const { validate, schemas } = require('../middleware/validation');
 const router = express.Router();
 const { ResponseHandler, asyncHandler } = require('../utils/ResponseHandler');
+const logger = require('../utils/Logger');
 const UserService = require('../services/UserService');
 const NameplateService = require('../services/NameplateService');
 const RankingService = require('../services/RankingService');
@@ -114,7 +115,7 @@ router.post('/login-widget', asyncHandler(async (req, res) => {
     twitch_avatar
   );
 
-  //console.log(`User data: ${JSON.stringify(user)}`);
+  logger.debug('Login user data', user);
 
   await UserService.updateTimestamp(user.id, 'last_login');
 
