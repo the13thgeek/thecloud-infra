@@ -4,7 +4,7 @@ const { ResponseHandler, asyncHandler } = require('../utils/ResponseHandler');
 const UserService = require('../services/UserService');
 const NameplateService = require('../services/NameplateService');
 const RankingService = require('../services/RankingService');
-//const { broadcast } = require('../utils');
+const WebSocketService = require('../services/WebSocketService');
 
 /**
  * Gacha pull types, keyed by pull_type. Each entry owns its own pull logic
@@ -145,6 +145,16 @@ router.post('/check-in', asyncHandler(async (req, res) => {
   // Check achievements
   const achievement = await UserService.checkAchievements(user.id, 'checkin_count');
 
+  // Broadcast event
+  WebSocketService.broadcast({ type: "CHECK_IN", user: {
+    username: twitch_display_name,
+    twitch_id: user.twitch_id,
+    level: user.level,
+    avatar: twitch_avatar,
+    active_nameplate: user.equipped.nameplate.sysname,
+    }
+  });
+
   return ResponseHandler.success(res, {
     twitch_id: user.twitch_id,
     local_id: user.id,
@@ -203,23 +213,20 @@ router.post('/change-nameplate', asyncHandler(async (req, res) => {
     twitch_avatar
   );
 
-  if (user.equipped.nameplate.sysname === new_nameplate_name) {
-    return ResponseHandler.error(res, "You're already using this nameplate.", 400);
+  const result = await NameplateService.equipBySysname(user, new_nameplate_name);
+
+  if (!result.ok) {
+    return result.code === 'ALREADY_ACTIVE'
+      ? ResponseHandler.error(res, "You're already using this nameplate.", 400)
+      : ResponseHandler.error(res,
+          "Nameplate not found in your collection. Type !getnp to see available nameplates.",
+          404
+        );
   }
 
-  const targetNameplate = user.nameplates.find(nameplate => nameplate.sysname === new_nameplate_name);
-
-  if (!targetNameplate) {
-    return ResponseHandler.error(res,
-      "Nameplate not found in your collection. Type !getnp to see available nameplates.",
-      404
-    );
-  }
-
-  await NameplateService.setActiveNameplate(user.id, targetNameplate.id);
-
-  return ResponseHandler.success(res, { active_nameplate: targetNameplate.sysname },
-    `You are now using your ${targetNameplate.is_premium ? 'Premium ' : ''}${targetNameplate.name} Nameplate!`
+  const np = result.nameplate;
+  return ResponseHandler.success(res, { active_nameplate: np.sysname },
+    `You are now using your ${np.is_premium ? 'Premium ' : ''}${np.name} Nameplate!`
   );
 }));
 

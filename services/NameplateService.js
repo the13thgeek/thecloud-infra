@@ -100,6 +100,24 @@ class NameplateService {
   }
 
   /**
+   * 
+   * Set a user's active nameplate by sysname.
+   */
+  async equipBySysname(user, sysname) {
+    if (user.equipped.nameplate.sysname === sysname) {
+      return { ok: false, code: 'ALREADY_ACTIVE' };
+    }
+
+    const target = user.nameplates.find(n => n.sysname === sysname);
+    if (!target) {
+      return { ok: false, code: 'NOT_OWNED' };
+    }
+
+    await this.setActiveNameplate(user.id, target.id);
+    return { ok: true, nameplate: target };
+  }
+
+  /**
    * Get available nameplates for pulling
    */
   async getAvailableNameplates() {

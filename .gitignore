@@ -5,3 +5,5 @@ public
 public/twitch-live/0min.jpg
 public/twitch-live/5min.jpg
 public/twitch-live/10min.jpg
+make-test-jwt.js
+token.txt

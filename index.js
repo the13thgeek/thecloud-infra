@@ -23,11 +23,13 @@ app.use(requestLogger);
 // CORS Configuration
 const ALLOWED_ORIGINS = [
   'http://localhost:5173',
+  'https://localhost:5173',
   'http://localhost:4321',
   'https://mainframe.the13thgeek.com',
   'https://the13thgeek.github.io',
   'https://www.the13thgeek.com',
   'https://the13thgeek.com',
+  `https://${process.env.TWITCH_EXT_CLIENT_ID}.ext-twitch.tv`,
 ];
 
 app.use(cors({
@@ -46,7 +48,8 @@ const PUBLIC_PATHS = [
   '/twitch-live',
   '/mainframe/supersonic',
   '/health',
-  '/status'
+  '/status',
+  '/theconsole'
 ];
 
 app.use((req, res, next) => {
@@ -117,6 +120,7 @@ app.use('/twitch', require('./routes/twitch'));
 app.use('/mainframe', require('./routes/mainframe'));
 app.use('/status', require('./routes/status'));
 app.use('/tourney', require('./routes/tourney'));
+app.use('/theconsole', require('./routes/theconsole'));
 
 // Health check endpoint
 app.get('/health', (req, res) => {

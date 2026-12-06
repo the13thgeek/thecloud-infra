@@ -101,6 +101,22 @@ class UserService {
   }
 
   /**
+   * Find user by Twitch ID
+   */
+  async findByTwitchId(twitchId) {
+    if (!twitchId) return null;
+
+    const user = await db.executeOne(
+      'SELECT * FROM tbl_users WHERE twitch_id = ?',
+      [twitchId]
+    );
+
+    if (!user) return null;
+
+    return await this.enrichUserData(user);
+  }
+
+  /**
    * Register new user
    */
   async registerUser(twitchId, displayName, avatar, isPremium = false) {
