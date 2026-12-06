@@ -320,6 +320,16 @@ router.post('/send-action', asyncHandler(async (req, res) => {
     exp, stat_name, value, increment 
   } = req.body;
 
+  if(stat_name !== undefined) {
+    if(!(Array.isArray(stat_name) && Array.isArray(value) && Array.isArray(increment)) ||
+      !(stat_name.length === value.length && stat_name.length === increment.length)) {
+      return ResponseHandler.validationError(res, {
+        "success": false, "message": "Validation failed",
+        "errors": { "stat_name": "stat_name, value and increment must be arrays of the same length" } 
+      });
+    }
+  }
+
   const isPremium = UserService.isPremium(twitch_roles);
   const user = await UserService.getUserByTwitchId(
     twitch_id,
