@@ -30,7 +30,7 @@ class Database {
         await conn.ping();
       } catch (pingError) {
         console.warn('Stale connection detected, reconnecting...');
-        conn.release();
+        conn.destroy();
         conn = await this.pool.getConnection();
       }
 
