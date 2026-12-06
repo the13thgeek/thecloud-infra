@@ -1,4 +1,5 @@
 const express = require('express');
+const { validate, schemas } = require('../middleware/validation');
 const router = express.Router();
 const { ResponseHandler, asyncHandler } = require('../utils/ResponseHandler');
 const UserService = require('../services/UserService');
@@ -361,16 +362,8 @@ router.post('/send-action', asyncHandler(async (req, res) => {
  * POST /mainframe/ranking
  * Get leaderboard rankings
  */
-router.post('/ranking', asyncHandler(async (req, res) => {
+router.post('/ranking', validate(schemas.ranking), asyncHandler(async (req, res) => {
   const { rank_type, items_to_show = 5 } = req.body;
-
-  const validTypes = ['exp', 'spender', 'redeems', 'checkins_last', 'checkins', 'achievements'];
-  
-  if (!validTypes.includes(rank_type)) {
-    return ResponseHandler.validationError(res, {
-      rank_type: `Must be one of: ${validTypes.join(', ')}`
-    });
-  }
 
   const rankings = await RankingService.getRanking(rank_type, items_to_show);
 
