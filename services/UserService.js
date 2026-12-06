@@ -145,7 +145,7 @@ class UserService {
     params.push(displayName);
 
     // Only update avatar if provided (not null/blank/undefined)
-    if (avatar !== null && avatar !== undefined && avatar === '') {
+    if (avatar) {
       updates.push('twitch_avatar = ?');
       params.push(avatar);
     }
