@@ -26,9 +26,10 @@ const ALLOWED_ORIGINS = [
   'https://localhost:5173',
   'http://localhost:4321',
   'https://mainframe.the13thgeek.com',
-  'https://the13thgeek.github.io',
+  'https://the13thgeek.github.io',  
   'https://www.the13thgeek.com',
   'https://the13thgeek.com',
+  'https://beta.the13thgeek.com',
   `https://${process.env.TWITCH_EXT_CLIENT_ID}.ext-twitch.tv`,
 ];
 
