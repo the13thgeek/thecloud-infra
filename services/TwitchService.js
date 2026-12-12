@@ -53,6 +53,15 @@ class TwitchService {
         // Stream is live
         this.isLive = true;
         streamData.thumbnail_url = this.resizeThumbnail(streamData.thumbnail_url, 640, 360);
+
+        try {
+          const g = await fetch(`https://api.twitch.tv/helix/games?id=${streamData.game_id}`, {
+            headers: { 'Authorization': `Bearer ${accessToken}`, 'Client-Id': this.clientId }
+          });
+          if (g.ok) streamData.box_art_url = (await g.json()).data[0]?.box_art_url ?? null;
+        } catch { 
+          streamData.box_art_url = null; 
+        }
         
         logger.info(`Stream is live [@${process.env.TWITCH_CHANNEL_NAME}]`, {
           title: streamData.title,
@@ -232,6 +241,8 @@ class TwitchService {
       const path0min = path.join(this.workdir, '0min.jpg');
       const path5min = path.join(this.workdir, '5min.jpg');
       const path10min = path.join(this.workdir, '10min.jpg');
+      const path15min = path.join(this.workdir, '15min.jpg');
+      const path20min = path.join(this.workdir, '20min.jpg');
       const tempPath = path.join(this.workdir, 'temp_now.jpg');
 
       // Download new thumbnail to temp
@@ -250,6 +261,16 @@ class TwitchService {
 
       if (currentHash !== newHash) {
         logger.info('New thumbnail detected, performing shift');
+
+        // Shift: 15min → 20min
+        if (fs.existsSync(path15min)) {
+          fs.copyFileSync(path15min, path20min);
+        }
+
+        // Shift: 10min → 15min
+        if (fs.existsSync(path10min)) {
+          fs.copyFileSync(path10min, path15min);
+        }
 
         // Shift: 5min → 10min
         if (fs.existsSync(path5min)) {
@@ -284,7 +305,7 @@ class TwitchService {
     logger.debug('Initializing placeholder thumbnails');
 
     const placeholderPath = path.join(this.workdir, 'placeholder.jpg');
-    const paths = ['0min.jpg', '5min.jpg', '10min.jpg'];
+    const paths = ['0min.jpg', '5min.jpg', '10min.jpg', '15min.jpg', '20min.jpg'];
 
     paths.forEach(filename => {
       const targetPath = path.join(this.workdir, filename);
@@ -303,7 +324,7 @@ class TwitchService {
     logger.debug('Resetting thumbnails to placeholder');
 
     const placeholderPath = path.join(this.workdir, 'placeholder.jpg');
-    const paths = ['0min.jpg', '5min.jpg', '10min.jpg'];
+    const paths = ['0min.jpg', '5min.jpg', '10min.jpg', '15min.jpg', '20min.jpg'];
 
     if (!fs.existsSync(placeholderPath)) {
       logger.warn('Placeholder image not found', { path: placeholderPath });
