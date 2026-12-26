@@ -13,6 +13,7 @@ const requestLogger = (req, res, next) => {
   }
   
   const startTime = Date.now();
+  const fullPath = req.path;
   
   // Log incoming request (only in debug mode)
   logger.endpoint(req.method, req.path, req.body, req.query);
@@ -24,7 +25,7 @@ const requestLogger = (req, res, next) => {
     const duration = Date.now() - startTime;
     
     // Log the response
-    logger.http(req.method, req.path, res.statusCode, duration);
+    logger.http(req.method, fullPath, res.statusCode, duration);
     
     // Log response body in debug mode
     if (logger.debugMode) {
