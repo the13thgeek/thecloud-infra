@@ -49,7 +49,7 @@ router.get('/live-clips/', asyncHandler(async (req, res) => {
 // GET nameplates
 router.get('/nameplates', asyncHandler(async (req, res) => {
   const nameplates = await cached('nameplates', MINUTE, () => NameplateService.getAvailableNameplates());
-  return ResponseHandler.success(res, nameplates, 'Nameplates retrieved');
+  return ResponseHandler.success(res, { nameplates }, 'Nameplates retrieved');
 }));
 
 // Not cached: the score overlay re-reads this 300ms after each heist event

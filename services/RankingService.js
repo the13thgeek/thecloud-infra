@@ -22,7 +22,7 @@ class RankingService {
         FROM tbl_users u
         JOIN tbl_nameplates n ON u.active_nameplate_id = n.id
         WHERE u.id NOT IN (1,2) 
-          AND u.last_activity >= DATE_SUB(CURDATE(), INTERVAL 4 MONTH)
+          AND u.last_activity >= DATE_SUB(CURDATE(), INTERVAL 2 MONTH)
         ORDER BY u.exp DESC 
         LIMIT ${safeLimit}`,
 
