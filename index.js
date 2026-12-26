@@ -50,7 +50,8 @@ const PUBLIC_PATHS = [
   '/mainframe/supersonic',
   '/health',
   '/status',
-  '/theconsole'
+  '/theconsole',
+  '/public',
 ];
 
 app.use((req, res, next) => {
@@ -121,6 +122,7 @@ app.use('/mainframe', require('./routes/mainframe'));
 app.use('/status', require('./routes/status'));
 app.use('/tourney', require('./routes/tourney'));
 app.use('/theconsole', require('./routes/theconsole'));
+app.use('/public', require('./routes/public'));
 
 // Health check endpoint
 app.get('/health', (req, res) => {
