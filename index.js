@@ -13,7 +13,6 @@ const requestLogger = require('./middleware/requestLogger');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
-const API_KEY = process.env.GEEK_API_KEY || 'XX13XX';
 
 // Middleware
 app.use(express.json());
@@ -43,44 +42,8 @@ app.use(cors({
   }
 }));
 
-// API Key Authentication Middleware
-const PUBLIC_PATHS = [
-  //'/',
-  '/twitch-live',
-  '/mainframe/supersonic',
-  '/health',
-  '/status',
-  '/theconsole',
-  '/public',
-];
-
-app.use((req, res, next) => {
-  // Allow public access to certain paths
-  if (PUBLIC_PATHS.some(path => req.path.startsWith(path))) {
-    return next();
-  }
-
-  const clientApiKey = req.headers['x-api-key'];
-  if (clientApiKey !== API_KEY) {
-    logger.warn('403 - Unauthorized access attempt', {
-      timestamp: new Date().toISOString(),
-      path: req.path,
-      method: req.method,
-      ip: req.ip,
-      remoteAddress: req.connection.remoteAddress || req.socket.remoteAddress,
-      xForwardedFor: req.headers['x-forwarded-for'],
-      xRealIp: req.headers['x-real-ip'],
-      userAgent: req.headers['user-agent'],
-      referer: req.headers.referer,
-      origin: req.headers.origin,
-      host: req.headers.host,
-      hasApiKey: !!clientApiKey
-    });
-    return ResponseHandler.unauthorized(res);
-  }
-
-  next();
-});
+// API key check
+app.use(require('./middleware/apiKey'));
 
 // WebSocket Setup
 const wss = new wSocket.Server({ noServer: true });
