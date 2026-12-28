@@ -377,7 +377,7 @@ router.post('/end-round', asyncHandler(async (req, res) => {
 
       if (currentHolder) {
         // Award points to current holder for end of round
-        TourneyService.awardPoints(currentHolder.displayName, 10, 'End of Round Bonus', 'HEIST_END_ROUND');
+        await TourneyService.awardPoints(currentHolder.displayName, 10, 'End of Round Bonus', 'HEIST_END_ROUND');
       } else {
         Logger.info('Round ended with no diamond holder');
         return ResponseHandler.error(res, 'Round ended with no diamond holder.', 403);
@@ -391,7 +391,7 @@ router.post('/end-round', asyncHandler(async (req, res) => {
 
     } catch(err) {
       Logger.error('System error: ', { error: err.message });
-      return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', currentHolder.displayName), 500);
+      return ResponseHandler.error(res, 'End round failed', 500);   // and 'Tick failed'
     }
   });
  
@@ -568,11 +568,11 @@ router.post('/tick', asyncHandler(async (req, res) => {
       if(!holder) {
         return ResponseHandler.error(res, 'No current diamond holder.', 403);
       }
-      TourneyService.awardPoints(holder.displayName, 1, 'Diamond Hold Tick', 'HEIST_HOLD_TICK');
+      await TourneyService.awardPoints(holder.displayName, 1, 'Diamond Hold Tick', 'HEIST_HOLD_TICK');
       return ResponseHandler.success(res, { displayName: holder.displayName, faction: holder.faction }, 'Hold tick');
     } catch(err) {
       Logger.error('[TICK] System error: ', { error: err.message });
-      return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', holder.displayName), 500);
+      return ResponseHandler.error(res, 'Tick failed', 500);   // and 'Tick failed'
     }
   }); 
 
