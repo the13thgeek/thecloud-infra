@@ -45,13 +45,10 @@ class TourneyService {
     this.queueList.push(name);
     logger.info(`Current Queue: ${this.queueList.join(' > ')}`);
 
-    this.queue = this.queue
-      .then(async () => {
-        await fn();
-      })
-      .catch(async () => {
-        await fn();
-      })
+    const run = this.queue.then(() => fn()); // wait turn, run once
+
+    this.queue = run
+      .catch(err => logger.error(`Queue error in ${name}: ${err.message}`))
       .finally(() => {
         this.queueList.shift();
         if (this.queueList.length > 0) {
@@ -60,7 +57,6 @@ class TourneyService {
           logger.info(`Queue: empty`);
         }
       });
-
     return this.queue;
   }
 

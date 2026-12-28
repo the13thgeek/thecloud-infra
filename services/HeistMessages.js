@@ -814,5 +814,9 @@ module.exports = {
 
   DIAMOND_WARNING_MESSAGE: [
     () => `⚠️ The Black Diamond's security signature is destabilizing. Someone's grip is slipping — the floor is about to get very interesting!`
-  ]
+  ],
+
+  SYSTEM_GLITCH_MESSAGES: [
+    (username) => `⚠️ The narrator tripped over a cable. @${username}, that move didn't go through. Try again.`,
+  ],
 };
