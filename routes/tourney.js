@@ -31,10 +31,17 @@ router.post('/init', asyncHandler(async (req, res) => {
 
 // POST /tourney/drop - signal start of round or perform drop
 router.post('/drop', asyncHandler(async (req, res) => {
-  const { twitch_id, twitch_display_name, twitch_roles, twitch_avatar, source } = req.body;
-  const result = await TourneyService.dropDiamond(null, "drop");
-  Logger.info(result.message);
-  return ResponseHandler.success(res, result, result.message);
+  //const { twitch_id, twitch_display_name, twitch_roles, twitch_avatar, source } = req.body;
+  TourneyService.enqueue('drop', async () => {
+    try {
+      const result = await TourneyService.dropDiamond(null, 'drop');
+      Logger.info(result.message);
+      return ResponseHandler.success(res, result, result.message);
+    } catch (err) {
+      Logger.error('Drop failed', { error: err.message });
+      return ResponseHandler.error(res, 'Drop failed', 500);
+    }
+  });
 }));
 
 // POST /tourney/grab
@@ -362,22 +369,32 @@ router.post('/status', asyncHandler(async (req, res) => {
 
 // POST /tourney/end-round
 router.post('/end-round', asyncHandler(async (req, res) => {
-  // retrieve current holder before resetting for message
-  const currentHolder = TourneyService.getDiamondHolder();
 
-  if (currentHolder) {
-    // Award points to current holder for end of round
-    TourneyService.awardPoints(currentHolder.displayName, 10, 'End of Round Bonus', 'HEIST_END_ROUND');
-  } else {
-    Logger.info('Round ended with no diamond holder');
-    return ResponseHandler.error(res, 'Round ended with no diamond holder.', 403);
-  }
+  TourneyService.enqueue('end-round', async () => {
+    try {
+      // retrieve current holder before resetting for message
+      const currentHolder = TourneyService.getDiamondHolder();
 
-  // Reset for next round
-  TourneyService.initDiamondHeist();
+      if (currentHolder) {
+        // Award points to current holder for end of round
+        TourneyService.awardPoints(currentHolder.displayName, 10, 'End of Round Bonus', 'HEIST_END_ROUND');
+      } else {
+        Logger.info('Round ended with no diamond holder');
+        return ResponseHandler.error(res, 'Round ended with no diamond holder.', 403);
+      }
 
-  const message = TourneyService.getRandomMessage('ROUND_END_MESSAGES', currentHolder.displayName, currentHolder.faction);
-  return ResponseHandler.success(res, currentHolder, message);
+      // Reset for next round
+      TourneyService.initDiamondHeist();
+
+      const message = TourneyService.getRandomMessage('ROUND_END_MESSAGES', currentHolder.displayName, currentHolder.faction);
+      return ResponseHandler.success(res, currentHolder, message);
+
+    } catch(err) {
+      Logger.error('System error: ', { error: err.message });
+      return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', currentHolder.displayName), 500);
+    }
+  });
+ 
 }));
 
 // POST /tourney/contraband
@@ -407,143 +424,157 @@ router.post(`/contraband`, asyncHandler(async (req, res) => {
 // POST /tourney/use
 router.post('/use', asyncHandler(async (req, res) => {
   const { twitch_id, twitch_display_name, twitch_roles, twitch_avatar } = req.body;
-
+  
   const message = TourneyService.getRandomMessage('POST_EVENT_MESSAGES', twitch_display_name, '!use');
   return ResponseHandler.error(res, message, 403);
 
-  // const user = await UserService.getUserByTwitchId(twitch_id, twitch_display_name, twitch_avatar);
-  // const activeItem = await TourneyService.getActiveItem(twitch_display_name);
+  // TourneyService.enqueue('use', async() => {
+  //   try {
+  //     const user = await UserService.getUserByTwitchId(twitch_id, twitch_display_name, twitch_avatar);
+  //     const activeItem = await TourneyService.getActiveItem(twitch_display_name);
 
-  // if (!activeItem) {
-  //   const message = TourneyService.getRandomMessage('NO_ACTIVE_ITEM_MESSAGES', twitch_display_name);
-  //   return ResponseHandler.error(res, message, 403);
-  // }
-
-  // switch (activeItem) {
-  //   case 'insurance0': {
-  //     await TourneyService.assignActiveItem(user.id, 'insurance1');
-  //     const userFaction = await TourneyService.getUserFaction(twitch_display_name);
-  //     const message = TourneyService.getRandomMessage('ITEM_ARM_MESSAGES', twitch_display_name, userFaction.team_name);
-  //     return ResponseHandler.success(res, { item: 'insurance', message }, message);
-  //   }
-
-  //   case 'insurance1': {
-  //     const message = TourneyService.getRandomMessage('ALREADY_ACTIVE_MESSAGES', twitch_display_name);
-  //     return ResponseHandler.error(res, message, 403);
-  //   }
-
-  //   case 'lupin': {
-  //     const message = TourneyService.getRandomMessage('ALREADY_ACTIVE_MESSAGES', twitch_display_name);
-  //     return ResponseHandler.error(res, message, 403);
-  //   }
-
-  //   case 'smokescreen': {
-  //     const message = TourneyService.getRandomMessage('ALREADY_ACTIVE_MESSAGES', twitch_display_name);
-  //     return ResponseHandler.error(res, message, 403);
-  //   }
-
-  //   case 'flashpoint': {
-  //     if( !TourneyService.getDiamondHolder() ) {
-  //       await TourneyService.clearActiveItem(twitch_display_name);
-  //       const message = TourneyService.getRandomMessage('FLASHPOINT_NO_HOLDER_MESSAGES', twitch_display_name);
+  //     if (!activeItem) {
+  //       const message = TourneyService.getRandomMessage('NO_ACTIVE_ITEM_MESSAGES', twitch_display_name);
   //       return ResponseHandler.error(res, message, 403);
   //     }
 
-  //     const holder = TourneyService.getDiamondHolder();
-  //     const userFaction = await TourneyService.getUserFaction(twitch_display_name);
-  //     const isOwnFaction = userFaction.team_number === holder.factionId;
-
-  //     const result = await TourneyService.dropDiamond(twitch_display_name, 'flashpoint');
-  //     await TourneyService.clearActiveItem(twitch_display_name);
-
-  //     Logger.info(`Flashpoint used by @${twitch_display_name}. Diamond dropped.`);
-  //     Logger.info(JSON.stringify(result));
-
-  //     const message = isOwnFaction
-  //       ? TourneyService.getRandomMessage('FLASHPOINT_OWN_FACTION_MESSAGES', twitch_display_name, holder.displayName)
-  //       : result.message;
-
-  //     return ResponseHandler.success(res, { item: 'flashpoint', message, intercepted: result.intercepted }, message);
-  //   }
-
-  //   case 'firewall0': {
-  //     await TourneyService.assignActiveItem(user.id, 'firewall1');
-  //     const userFaction = await TourneyService.getUserFaction(twitch_display_name);
-  //     const message = TourneyService.getRandomMessage('ITEM_ARM_MESSAGES', twitch_display_name, userFaction.team_name);
-  //     return ResponseHandler.success(res, { item: 'firewall', message }, message);
-  //   }
-
-  //   case 'firewall1': {
-  //     const message = TourneyService.getRandomMessage('ALREADY_ACTIVE_MESSAGES', twitch_display_name);
-  //     return ResponseHandler.error(res, message, 403);
-  //   }
-
-  //   case 'intel': {
-  //     // consume item
-  //     await TourneyService.clearActiveItem(twitch_display_name);
-
-  //     // If nobody is holding the diamond, return corrupt intel message
-  //     const currentHolder = TourneyService.getDiamondHolder();
-  //     if (!currentHolder) {
-  //       const message = TourneyService.getRandomMessage('INTEL_CORRUPTED_MESSAGES');
-  //       return ResponseHandler.success(res, { item: 'intel', message }, message);
-  //     }
-
-  //     // Get holder faction
-  //     const holderFaction = await TourneyService.getUserFaction(currentHolder.displayName);
-  //     // Check if holder's faction has a firewall active
-  //     const firewallHolder = await TourneyService.getFactionActiveItemHolder(holderFaction.team_number, 'firewall1');
-
-  //     if(firewallHolder) {
-  //       // Consume firewall item
-  //       await TourneyService.clearActiveItem(firewallHolder.twitch_display_name);
-
-  //       // Lie; roll 70/30 for corrupted intel type
-  //       const roll = Math.random() * 100;
-
-  //       if( roll <= 70 ) {
-  //         // 70% lie
+  //     switch (activeItem) {
+  //       case 'insurance0': {
+  //         await TourneyService.assignActiveItem(user.id, 'insurance1');
   //         const userFaction = await TourneyService.getUserFaction(twitch_display_name);
-  //         const allFactions = [1, 2, 3];
-  //         const excludedFactions = [...new Set([holderFaction.team_number, userFaction.team_number])];
-  //         const remainingFactions = allFactions.filter(f => !excludedFactions.includes(f));
-          
-  //         // If same faction (requester holds diamond), RNG between the two remaining
-  //         const lyingFactionId = remainingFactions[Math.floor(Math.random() * remainingFactions.length)];
-  //         const lyingFactionName = TourneyService.TEAM_NAMES[lyingFactionId];
+  //         const message = TourneyService.getRandomMessage('ITEM_ARM_MESSAGES', twitch_display_name, userFaction.team_name);
+  //         return ResponseHandler.success(res, { item: 'insurance', message }, message);
+  //       }
 
-  //         const message = TourneyService.getRandomMessage('INTEL_REPORT_MESSAGES', lyingFactionName);
-  //         return ResponseHandler.success(res, { item: 'intel', message }, message);
-  //       } else {
-  //         // 30% garbled intel
-  //         const message = TourneyService.getRandomMessage('INTEL_CORRUPTED_MESSAGES');
+  //       case 'insurance1': {
+  //         const message = TourneyService.getRandomMessage('ALREADY_ACTIVE_MESSAGES', twitch_display_name);
+  //         return ResponseHandler.error(res, message, 403);
+  //       }
+
+  //       case 'lupin': {
+  //         const message = TourneyService.getRandomMessage('ALREADY_ACTIVE_MESSAGES', twitch_display_name);
+  //         return ResponseHandler.error(res, message, 403);
+  //       }
+
+  //       case 'smokescreen': {
+  //         const message = TourneyService.getRandomMessage('ALREADY_ACTIVE_MESSAGES', twitch_display_name);
+  //         return ResponseHandler.error(res, message, 403);
+  //       }
+
+  //       case 'flashpoint': {
+  //         if( !TourneyService.getDiamondHolder() ) {
+  //           await TourneyService.clearActiveItem(twitch_display_name);
+  //           const message = TourneyService.getRandomMessage('FLASHPOINT_NO_HOLDER_MESSAGES', twitch_display_name);
+  //           return ResponseHandler.error(res, message, 403);
+  //         }
+
+  //         const holder = TourneyService.getDiamondHolder();
+  //         const userFaction = await TourneyService.getUserFaction(twitch_display_name);
+  //         const isOwnFaction = userFaction.team_number === holder.factionId;
+
+  //         const result = await TourneyService.dropDiamond(twitch_display_name, 'flashpoint');
+  //         await TourneyService.clearActiveItem(twitch_display_name);
+
+  //         Logger.info(`Flashpoint used by @${twitch_display_name}. Diamond dropped.`);
+  //         Logger.info(JSON.stringify(result));
+
+  //         const message = isOwnFaction
+  //           ? TourneyService.getRandomMessage('FLASHPOINT_OWN_FACTION_MESSAGES', twitch_display_name, holder.displayName)
+  //           : result.message;
+
+  //         return ResponseHandler.success(res, { item: 'flashpoint', message, intercepted: result.intercepted }, message);
+  //       }
+
+  //       case 'firewall0': {
+  //         await TourneyService.assignActiveItem(user.id, 'firewall1');
+  //         const userFaction = await TourneyService.getUserFaction(twitch_display_name);
+  //         const message = TourneyService.getRandomMessage('ITEM_ARM_MESSAGES', twitch_display_name, userFaction.team_name);
+  //         return ResponseHandler.success(res, { item: 'firewall', message }, message);
+  //       }
+
+  //       case 'firewall1': {
+  //         const message = TourneyService.getRandomMessage('ALREADY_ACTIVE_MESSAGES', twitch_display_name);
+  //         return ResponseHandler.error(res, message, 403);
+  //       }
+
+  //       case 'intel': {
+  //         // consume item
+  //         await TourneyService.clearActiveItem(twitch_display_name);
+
+  //         // If nobody is holding the diamond, return corrupt intel message
+  //         const currentHolder = TourneyService.getDiamondHolder();
+  //         if (!currentHolder) {
+  //           const message = TourneyService.getRandomMessage('INTEL_CORRUPTED_MESSAGES');
+  //           return ResponseHandler.success(res, { item: 'intel', message }, message);
+  //         }
+
+  //         // Get holder faction
+  //         const holderFaction = await TourneyService.getUserFaction(currentHolder.displayName);
+  //         // Check if holder's faction has a firewall active
+  //         const firewallHolder = await TourneyService.getFactionActiveItemHolder(holderFaction.team_number, 'firewall1');
+
+  //         if(firewallHolder) {
+  //           // Consume firewall item
+  //           await TourneyService.clearActiveItem(firewallHolder.twitch_display_name);
+
+  //           // Lie; roll 70/30 for corrupted intel type
+  //           const roll = Math.random() * 100;
+
+  //           if( roll <= 70 ) {
+  //             // 70% lie
+  //             const userFaction = await TourneyService.getUserFaction(twitch_display_name);
+  //             const allFactions = [1, 2, 3];
+  //             const excludedFactions = [...new Set([holderFaction.team_number, userFaction.team_number])];
+  //             const remainingFactions = allFactions.filter(f => !excludedFactions.includes(f));
+              
+  //             // If same faction (requester holds diamond), RNG between the two remaining
+  //             const lyingFactionId = remainingFactions[Math.floor(Math.random() * remainingFactions.length)];
+  //             const lyingFactionName = TourneyService.TEAM_NAMES[lyingFactionId];
+
+  //             const message = TourneyService.getRandomMessage('INTEL_REPORT_MESSAGES', lyingFactionName);
+  //             return ResponseHandler.success(res, { item: 'intel', message }, message);
+  //           } else {
+  //             // 30% garbled intel
+  //             const message = TourneyService.getRandomMessage('INTEL_CORRUPTED_MESSAGES');
+  //             return ResponseHandler.success(res, { item: 'intel', message }, message);
+  //           }
+  //         }
+
+  //         // If no firewall, return true intel
+  //         const message = TourneyService.getRandomMessage('INTEL_REPORT_MESSAGES', holderFaction.team_name);
   //         return ResponseHandler.success(res, { item: 'intel', message }, message);
   //       }
+
+  //       default: {
+  //         const message = TourneyService.getRandomMessage('NO_ACTIVE_ITEM_MESSAGES', twitch_display_name);
+  //         return ResponseHandler.error(res, message, 403);
+  //       }   
+
   //     }
-
-  //     // If no firewall, return true intel
-  //     const message = TourneyService.getRandomMessage('INTEL_REPORT_MESSAGES', holderFaction.team_name);
-  //     return ResponseHandler.success(res, { item: 'intel', message }, message);
+  //   } catch(err) {
+  //     Logger.error('System error: ', { error: err.message });
+  //     return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', twitch_display_name), 500);
   //   }
-
-  //   default: {
-  //     const message = TourneyService.getRandomMessage('NO_ACTIVE_ITEM_MESSAGES', twitch_display_name);
-  //     return ResponseHandler.error(res, message, 403);
-  //   }   
-
-  // }
+  // });
+    
 }));
 
 // POST /tourney/tick
 router.post('/tick', asyncHandler(async (req, res) => {
-  const holder = TourneyService.getDiamondHolder();
 
-  if(!holder) {
-    return ResponseHandler.error(res, 'No current diamond holder.', 403);
-  }
-
-  TourneyService.awardPoints(holder.displayName, 1, 'Diamond Hold Tick', 'HEIST_HOLD_TICK');
-  return ResponseHandler.success(res, { displayName: holder.displayName, faction: holder.faction }, 'Hold tick');
+  TourneyService.enqueue('tick', async () => {
+    try {
+      const holder = TourneyService.getDiamondHolder();
+      if(!holder) {
+        return ResponseHandler.error(res, 'No current diamond holder.', 403);
+      }
+      TourneyService.awardPoints(holder.displayName, 1, 'Diamond Hold Tick', 'HEIST_HOLD_TICK');
+      return ResponseHandler.success(res, { displayName: holder.displayName, faction: holder.faction }, 'Hold tick');
+    } catch(err) {
+      Logger.error('[TICK] System error: ', { error: err.message });
+      return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', holder.displayName), 500);
+    }
+  }); 
 
 }));
 
