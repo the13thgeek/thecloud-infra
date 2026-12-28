@@ -109,7 +109,7 @@ router.post('/grab', asyncHandler(async (req, res) => {
 
   //   } catch(err) {
   //     Logger.error('System error: ', { error: err.message });
-  //     return ResponseHandler.error(res, err.message, 500);
+  //     return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', twitch_display_name), 500);
   //   }
   // });
   
@@ -120,22 +120,22 @@ router.post('/grab', asyncHandler(async (req, res) => {
 router.post('/steal', asyncHandler(async (req, res) => {
   const { twitch_id, twitch_display_name, twitch_roles, twitch_avatar, target_user } = req.body;
   //const attemptMessage = TourneyService.getRandomMessage('STEAL_ATTEMPT_MESSAGES', twitch_display_name, target_user);
-  const targetUser = cleanUsername(target_user);
-  const currentHolder = TourneyService.getDiamondHolder();
+  const targetUser = cleanUsername(target_user); 
 
   const message = TourneyService.getRandomMessage('POST_EVENT_MESSAGES', twitch_display_name, '!steal');
   return ResponseHandler.error(res, message, 403);
   
   // Logger.debug(`currentHolder: ${currentHolder?.displayName}, targetUser: ${targetUser}`);
-  // Logger.info(`Steal attempt by @${twitch_display_name} targeting @${targetUser}`);
-
+  
   // TourneyService.enqueue('steal', async () => {
   //   try {
   //     // Check if target user is specified  
+  //    const currentHolder = TourneyService.getDiamondHolder();
   //     if (!targetUser) {
   //       const message = TourneyService.getRandomMessage('STEAL_MISSING_TARGET_MESSAGES', twitch_display_name);
   //       return ResponseHandler.error(res, message, 403, { outcome: 'invalid' });
   //     }
+  // Logger.info(`Steal attempt by @${twitch_display_name} targeting @${targetUser}`);
 
   //     // Check if game is active and/or if the diamond is currently held by someone
   //     if( !TourneyService.isActive || !TourneyService.getDiamondHolder() ) {
@@ -211,7 +211,8 @@ router.post('/steal', asyncHandler(async (req, res) => {
   //         displayName: twitch_display_name,
   //         avatar: twitch_avatar,
   //         faction: userFaction.team_name,
-  //         factionId: userFaction.team_number
+  //         factionId: userFaction.team_number,
+  //         userId: userFaction.user_id
   //       };   
 
   //       // Award points
@@ -231,7 +232,7 @@ router.post('/steal', asyncHandler(async (req, res) => {
 
   //   } catch(err) {
   //     Logger.error('System error: ', { error: err.message });
-  //     return ResponseHandler.error(res, err.message, 500);
+  //     return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', twitch_display_name), 500);
   //   }
   // });
 
@@ -331,7 +332,7 @@ router.post('/pass', asyncHandler(async (req, res) => {
 
   //   } catch(err) {
   //     Logger.error('System error: ', { error: err.message });
-  //     return ResponseHandler.error(res, err.message, 500);
+  //     return return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', twitch_display_name), 500);
   //   }
   // });
 
