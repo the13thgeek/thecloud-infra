@@ -120,22 +120,22 @@ router.post('/grab', asyncHandler(async (req, res) => {
 router.post('/steal', asyncHandler(async (req, res) => {
   const { twitch_id, twitch_display_name, twitch_roles, twitch_avatar, target_user } = req.body;
   //const attemptMessage = TourneyService.getRandomMessage('STEAL_ATTEMPT_MESSAGES', twitch_display_name, target_user);
-  const targetUser = cleanUsername(target_user); 
+  const targetUser = cleanUsername(target_user);
 
   const message = TourneyService.getRandomMessage('POST_EVENT_MESSAGES', twitch_display_name, '!steal');
   return ResponseHandler.error(res, message, 403);
   
-  // Logger.debug(`currentHolder: ${currentHolder?.displayName}, targetUser: ${targetUser}`);
-  
+ 
   // TourneyService.enqueue('steal', async () => {
   //   try {
   //     // Check if target user is specified  
   //    const currentHolder = TourneyService.getDiamondHolder();
+  //    Logger.debug(`currentHolder: ${currentHolder?.displayName}, targetUser: ${targetUser}`);
   //     if (!targetUser) {
   //       const message = TourneyService.getRandomMessage('STEAL_MISSING_TARGET_MESSAGES', twitch_display_name);
   //       return ResponseHandler.error(res, message, 403, { outcome: 'invalid' });
   //     }
-  // Logger.info(`Steal attempt by @${twitch_display_name} targeting @${targetUser}`);
+  //    Logger.info(`Steal attempt by @${twitch_display_name} targeting @${targetUser}`);
 
   //     // Check if game is active and/or if the diamond is currently held by someone
   //     if( !TourneyService.isActive || !TourneyService.getDiamondHolder() ) {
@@ -332,7 +332,7 @@ router.post('/pass', asyncHandler(async (req, res) => {
 
   //   } catch(err) {
   //     Logger.error('System error: ', { error: err.message });
-  //     return return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', twitch_display_name), 500);
+  //     return ResponseHandler.error(res, TourneyService.getRandomMessage('SYSTEM_GLITCH_MESSAGES', twitch_display_name), 500);
   //   }
   // });
 
