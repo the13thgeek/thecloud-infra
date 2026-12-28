@@ -384,14 +384,14 @@ router.post('/end-round', asyncHandler(async (req, res) => {
       }
 
       // Reset for next round
-      TourneyService.initDiamondHeist();
+      await TourneyService.initDiamondHeist();
 
       const message = TourneyService.getRandomMessage('ROUND_END_MESSAGES', currentHolder.displayName, currentHolder.faction);
       return ResponseHandler.success(res, currentHolder, message);
 
     } catch(err) {
       Logger.error('System error: ', { error: err.message });
-      return ResponseHandler.error(res, 'End round failed', 500);   // and 'Tick failed'
+      return ResponseHandler.error(res, 'End round failed', 500);
     }
   });
  
@@ -572,7 +572,7 @@ router.post('/tick', asyncHandler(async (req, res) => {
       return ResponseHandler.success(res, { displayName: holder.displayName, faction: holder.faction }, 'Hold tick');
     } catch(err) {
       Logger.error('[TICK] System error: ', { error: err.message });
-      return ResponseHandler.error(res, 'Tick failed', 500);   // and 'Tick failed'
+      return ResponseHandler.error(res, 'Tick failed', 500);
     }
   }); 
 
