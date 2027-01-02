@@ -1,0 +1,349 @@
+{
+	"game_id": "ppp",
+	"game_title": "ParaParaParadise",
+	"game_year": 2001,
+	"songs": [
+		{
+			"title": "100",
+			"artist": "Dave Rodgers",
+			"id": "100XXX-100Y4577"
+		},
+		{
+			"title": "アイシアッテマス？",
+			"artist": "キーヤキッス",
+			"romanizedTitle": "Aishiattemasu?",
+			"romanizedArtist": "key-a-kiss",
+			"id": "AISHIA-AISH4607"
+		},
+		{
+			"title": "Alé Japan",
+			"artist": "Dave Rodgers",
+			"romanizedTitle": "Ale Japan",
+			"id": "ALEJAP-AJYY3345"
+		},
+		{
+			"title": "Anniversary",
+			"artist": "Dave, Domino & Virginelle",
+			"id": "ANNIVE-ANNI9911"
+		},
+		{
+			"title": "BROKEN MY HEART -super euro version-",
+			"artist": "NAOKI with B4 ZA BEAT",
+			"id": "BROKEN-BMHY4289"
+		},
+		{
+			"title": "Bandolero Comanchero",
+			"artist": "Franz Tornado & The \"Mad Cow\" Girls",
+			"id": "BANDOL-BCYY4903"
+		},
+		{
+			"title": "Boom Boom Fire",
+			"artist": "D.Essex",
+			"id": "BOOMBO-BBFY3994"
+		},
+		{
+			"title": "Burning Desire",
+			"artist": "Mega NRG Man",
+			"id": "BURNIN-BDYY6611"
+		},
+		{
+			"title": "CAN'T STOP FALLIN' IN LOVE",
+			"artist": "NAOKI",
+			"id": "CANTST-CSFI1767"
+		},
+		{
+			"title": "CAN'T STOP FALLIN' IN LOVE -super euro version-",
+			"artist": "NAOKI with Y&Co.",
+			"id": "CANTST-CSFI1847"
+		},
+		{
+			"title": "CELEBRATE NITE",
+			"artist": "N.M.R.",
+			"id": "CELEBR-CNYY2195"
+		},
+		{
+			"title": "Crazy For You",
+			"artist": "Pizza Girl",
+			"id": "CRAZYF-CFYY5407"
+		},
+		{
+			"title": "DYNAMITE RAVE",
+			"artist": "NAOKI",
+			"id": "DYNAMI-DRYY3344"
+		},
+		{
+			"title": "DYNAMITE RAVE -super euro version-",
+			"artist": "NAOKI with Y&Co.",
+			"id": "DYNAMI-DREY7070"
+		},
+		{
+			"title": "Dancer",
+			"artist": "Mako",
+			"id": "DANCER-DANC8755"
+		},
+		{
+			"title": "Deja Vu",
+			"artist": "Dave Rodgers",
+			"id": "DEJAVU-DVYY3183"
+		},
+		{
+			"title": "Deltadance.com",
+			"artist": "Newfield, Moroni & Sinclaire",
+			"id": "DELTAD-DELT4915"
+		},
+		{
+			"title": "Don't Stand So Close",
+			"artist": "Dr. Love",
+			"id": "DONTST-DSSC9753"
+		},
+		{
+			"title": "Easy Busy",
+			"artist": "Kiki & Kika",
+			"id": "EASYBU-EBYY2503"
+		},
+		{
+			"title": "Energy Love",
+			"artist": "Delta Queens",
+			"id": "ENERGY-ELYY5866"
+		},
+		{
+			"title": "Eurobeat",
+			"artist": "Dr. Love",
+			"id": "EUROBE-EURO6408"
+		},
+		{
+			"title": "Feeling of love -super euro version-",
+			"artist": "Yohei Shimizu with VENTURA",
+			"id": "FEELIN-FOLY2851"
+		},
+		{
+			"title": "Go Godzilla Go",
+			"artist": "Ika",
+			"id": "GOGODZ-GGGY7840"
+		},
+		{
+			"title": "Go H.O.T. -super euro version-",
+			"artist": "H.O.T.",
+			"id": "GOHOTS-GHEY9512"
+		},
+		{
+			"title": "행복 -super euro version-",
+			"artist": "H.O.T.",
+			"romanizedTitle": "Haengbog -super euro version-",
+			"id": "HAENGB-HEVY8047"
+		},
+		{
+			"title": "Hold on Me",
+			"artist": "tiger YAMATO",
+			"id": "HOLDON-HOMY0697"
+		},
+		{
+			"title": "Hold on Me -KOREAN MIX-",
+			"artist": "tiger YAMATO",
+			"id": "HOLDON-HOMY9631"
+		},
+		{
+			"title": "I Believe In You",
+			"artist": "Dave & Domino",
+			"id": "IBELIE-IBIY6756"
+		},
+		{
+			"title": "I Wanna Dance",
+			"artist": "Domino",
+			"id": "IWANNA-IWDY9026"
+		},
+		{
+			"title": "Jam Jam Jam",
+			"artist": "Kiki & Kika",
+			"id": "JAMJAM-JJJY4079"
+		},
+		{
+			"title": "Jealousy",
+			"artist": "Virginelle",
+			"id": "JEALOU-JEAL6666"
+		},
+		{
+			"title": "Kingdom of Rock",
+			"artist": "Dave Rodgers",
+			"id": "KINGDO-KORY5555"
+		},
+		{
+			"title": "Kiss Kiss Kiss -super euro version-",
+			"artist": "NAOKI with B4 ZA BEAT",
+			"id": "KISSKI-KKKY4410"
+		},
+		{
+			"title": "LUV TO ME (disco mix)",
+			"artist": "tiger YAMATO",
+			"id": "LUVTOM-LTMY8200"
+		},
+		{
+			"title": "LUV TO ME (disco mix) -super euro version-",
+			"artist": "tiger YAMATO with Y&Co.",
+			"id": "LUVTOM-LTMY4822"
+		},
+		{
+			"title": "Like a Virgin",
+			"artist": "Virginelle",
+			"id": "LIKEAV-LAVY3632"
+		},
+		{
+			"title": "Love Again Tonight -high speed mix-",
+			"artist": "NAOKI feat. Paula Terry",
+			"id": "LOVEAG-LATY0184"
+		},
+		{
+			"title": "Made of Fire",
+			"artist": "Niko",
+			"id": "MADEOF-MOFY7675"
+		},
+		{
+			"title": "Mickey Mouse March (Eurobeat Version)",
+			"artist": "Domino",
+			"id": "MICKEY-MMMY3056"
+		},
+		{
+			"title": "Mikado",
+			"artist": "Dave McLoud",
+			"id": "MIKADO-MIKA7101"
+		},
+		{
+			"title": "Money Go!",
+			"artist": "Marko Polo",
+			"id": "MONEYG-MGYY1639"
+		},
+		{
+			"title": "My Sweet Banana",
+			"artist": "Go Go Girls",
+			"id": "MYSWEE-MSBY5016"
+		},
+		{
+			"title": "너를 사랑해 -super euro version-",
+			"artist": "S.E.S.",
+			"romanizedTitle": "Neoleul Salanghae -super euro version-",
+			"id": "NEOLEU-NSEY9123"
+		},
+		{
+			"title": "Night of Fire",
+			"artist": "Niko",
+			"id": "NIGHTO-NOFY0552"
+		},
+		{
+			"title": "Number One",
+			"artist": "Fastway",
+			"id": "NUMBER-NOYY8053"
+		},
+		{
+			"title": "O Sole Mio",
+			"artist": "Go Go Girls",
+			"id": "OSOLEM-OSMY4682"
+		},
+		{
+			"title": "Oh My Love -super euro version-",
+			"artist": "S.E.S.",
+			"id": "OHMYLO-OMLY5289"
+		},
+		{
+			"title": "One Night in Arabia",
+			"artist": "Go Go Girls",
+			"id": "ONENIG-ONIA0302"
+		},
+		{
+			"title": "Play With The Numbers",
+			"artist": "Domino",
+			"id": "PLAYWI-PWTN7496"
+		},
+		{
+			"title": "Popteen",
+			"artist": "Domino",
+			"id": "POPTEE-POPT8999"
+		},
+		{
+			"title": "Remember Me",
+			"artist": "Leslie Parrish",
+			"id": "REMEMB-RMYY7825"
+		},
+		{
+			"title": "Romeo & Juliet",
+			"artist": "Lolita",
+			"id": "ROMEOJ-RJYY6362"
+		},
+		{
+			"title": "Sara -super euro version-",
+			"artist": "BoA",
+			"id": "SARASU-SEVY4044"
+		},
+		{
+			"title": "Sexy Sexy Sexy",
+			"artist": "Ken Martin",
+			"id": "SEXYSE-SSSY1358"
+		},
+		{
+			"title": "Speedway",
+			"artist": "Niko",
+			"id": "SPEEDW-SPEE4472"
+		},
+		{
+			"title": "Station to Station",
+			"artist": "Derreck Simons",
+			"id": "STATIO-STSY5475"
+		},
+		{
+			"title": "Stay",
+			"artist": "Victoria",
+			"id": "STAYXX-STAY7978"
+		},
+		{
+			"title": "Take Me Now",
+			"artist": "Tommy K.",
+			"id": "TAKEME-TMNY2815"
+		},
+		{
+			"title": "Tora Tora Tora",
+			"artist": "Domino",
+			"id": "TORATO-TTTY1237"
+		},
+		{
+			"title": "Try Me",
+			"artist": "Lolita",
+			"id": "TRYMEX-TMYY6368"
+		},
+		{
+			"title": "ULTRA HIGH HEELS -super euro version-",
+			"artist": "DJ TAKA with B4 ZA BEAT",
+			"id": "ULTRAH-UHHY0469"
+		},
+		{
+			"title": "WE TWO ARE ONE -super euro version-",
+			"artist": "Lala Moore with B4 ZA BEAT",
+			"id": "WETWOA-WTAO6430"
+		},
+		{
+			"title": "We are the Future -super euro version-",
+			"artist": "H.O.T.",
+			"id": "WEARET-WATF1475"
+		},
+		{
+			"title": "Yesterday",
+			"artist": "Cherry",
+			"id": "YESTER-YEST3453"
+		},
+		{
+			"title": "You Can Light My Fire",
+			"artist": "Madison",
+			"id": "YOUCAN-YCLM0597"
+		},
+		{
+			"title": "デラックス (EUROBEAT MIX)",
+			"artist": "キーヤキッス",
+			"romanizedTitle": "deluxe (EUROBEAT MIX)",
+			"romanizedArtist": "key-a-kiss",
+			"id": "DELUXE-DMYY9308"
+		},
+		{
+			"title": "velfarre 2000",
+			"artist": "Bazooka Girl",
+			"id": "VELFAR-V2YY7496"
+		}
+	]
+}
